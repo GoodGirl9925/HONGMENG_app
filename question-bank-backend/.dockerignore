@@ -1,0 +1,25 @@
+# 构建产物（多阶段构建会在容器内重新编译）
+target/
+
+# 日志和上传文件
+logs/
+uploads/
+backups/
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+*.iml
+
+# 文档
+*.md
+docs/
+
+# 测试报告
+src/test/

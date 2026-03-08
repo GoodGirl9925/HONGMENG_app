@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test -Dspring.profiles.active=test -Dhttps.protocols=TLSv1.2,TLSv1.3 -Dtest=CollectionIntegrationTest)"
+    ]
+  }
+}

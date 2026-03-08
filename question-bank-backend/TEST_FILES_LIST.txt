@@ -1,0 +1,70 @@
+========================================
+后端测试文件清单
+生成时间: 2026-02-22
+========================================
+
+一、测试代码文件 (8个)
+----------------------------------------
+
+1. Controller层测试 (3个)
+   - src/test/java/com/questionbank/controller/CollectionControllerTest.java
+   - src/test/java/com/questionbank/controller/QuestionSearchControllerTest.java
+   - src/test/java/com/questionbank/controller/PhotoSearchControllerTest.java
+
+2. Service层测试 (2个)
+   - src/test/java/com/questionbank/service/CollectionServiceTest.java
+   - src/test/java/com/questionbank/service/QuestionSearchServiceTest.java
+
+3. Util层测试 (2个)
+   - src/test/java/com/questionbank/util/JwtUtilTest.java
+   - src/test/java/com/questionbank/util/SimilarityUtilTest.java
+
+4. 集成测试 (1个)
+   - src/test/java/com/questionbank/integration/CollectionIntegrationTest.java
+
+二、配置文件 (1个)
+----------------------------------------
+   - src/test/resources/application-test.properties
+
+三、文档文件 (4个)
+----------------------------------------
+   - README_TESTS.md              # 测试使用说明（推荐首先阅读）
+   - TESTING_QUICKSTART.md        # 快速开始指南
+   - TESTING_GUIDE.md             # 完整测试指南
+   - TEST_SUMMARY.md              # 测试总结文档
+
+四、脚本文件 (1个)
+----------------------------------------
+   - run-tests.sh                 # 测试运行脚本（可执行）
+
+========================================
+快速开始
+========================================
+
+方法1: 使用测试脚本（推荐）
+   ./run-tests.sh
+
+方法2: 使用Maven命令
+   mvn test
+
+方法3: 查看文档
+   cat README_TESTS.md
+
+========================================
+测试统计
+========================================
+
+测试文件总数: 8个
+测试方法总数: 53个
+文档文件: 4个
+配置文件: 1个
+脚本文件: 1个
+
+覆盖模块:
+  ✓ 收藏管理 (Controller + Service + Integration)
+  ✓ 题目搜索 (Controller + Service)
+  ✓ 拍照搜题 (Controller)
+  ✓ JWT工具
+  ✓ 相似度计算
+
+========================================
