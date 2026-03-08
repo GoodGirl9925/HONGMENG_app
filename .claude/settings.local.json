@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(mvn test -Dspring.profiles.active=test -Dhttps.protocols=TLSv1.2,TLSv1.3 -Dtest=CollectionIntegrationTest)"
+      "Bash(mvn test -Dspring.profiles.active=test -Dhttps.protocols=TLSv1.2,TLSv1.3 -Dtest=CollectionIntegrationTest)",
+      "Bash(ls -la /Users/sunjia/Desktop/question-bank-hongmeng/question-bank-hongmeng/*.md)"
     ]
   }
 }
