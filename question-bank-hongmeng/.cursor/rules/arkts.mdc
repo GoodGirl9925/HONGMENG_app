@@ -1,0 +1,202 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+ArkTS (ArkUI TypeScript) 规范规则，旨在帮助开发者编写符合 HarmonyOS ArkUI 框架标准的代码。
+
+1. 文件结构规范
+typescript
+// 文件注释：说明文件用途
+/**
+ * 首页组件
+ * @author 你的名字
+ * @date 创建日期
+ */
+
+// 1. 导入部分（按以下顺序分组）
+// - 系统模块
+import { Header } from '@ohos/common';
+// - 第三方模块
+import axios from 'axios';
+// - 本地模块
+import HomeViewModel from './HomeViewModel';
+
+// 2. 装饰器部分
+@Component
+struct HomePage {
+  // 3. 状态变量（使用@State, @Prop, @Link等装饰器）
+  @State message: string = 'Hello ArkTS';
+  
+  // 4. 私有变量（无装饰器）
+  private count: number = 0;
+  
+  // 5. 生命周期方法
+  aboutToAppear() {
+    // 初始化逻辑
+  }
+  
+  // 6. 自定义方法
+  private increaseCount(): void {
+    this.count++;
+  }
+  
+  // 7. 构建UI
+  build() {
+    Column() {
+      Text(this.message)
+        .fontSize(20)
+        .onClick(() => {
+          this.increaseCount();
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+2. 命名规范
+组件命名：使用 PascalCase，以 Page 或 Component 结尾
+
+typescript
+@Component
+struct HomePage {} // 页面组件
+
+@Component
+struct UserCardComponent {} // 可复用组件
+变量命名：
+
+状态变量：camelCase
+
+typescript
+@State userName: string = '';
+常量：UPPER_CASE
+
+typescript
+const MAX_COUNT = 10;
+方法命名：camelCase，动词开头
+
+typescript
+private fetchData(): void {}
+private handleClick(): void {}
+3. 装饰器使用规范
+状态管理装饰器：
+
+typescript
+@State private isActive: boolean = false; // 组件内部状态
+@Prop private userName: string; // 父组件传递的属性
+@Link @Watch('onCountChange') private count: number; // 双向绑定
+自定义组件装饰器：
+
+typescript
+@Component
+@Entry // 入口组件
+struct MainPage {}
+4. UI 构建规范
+链式调用对齐：
+
+typescript
+Text('Hello')
+  .fontSize(20)
+  .fontColor(Color.Red)
+  .onClick(() => {})
+复杂布局分组：
+
+typescript
+Column() {
+  // 第一组
+  Row() {
+    Text('Name')
+    Text('Value')
+  }
+  
+  // 第二组
+  Row() {
+    Button('Submit')
+    Button('Cancel')
+  }
+}
+5. 样式规范
+避免内联样式，优先使用样式类：
+
+typescript
+@Styles function textStyle() {
+  .fontSize(16)
+  .fontColor('#333')
+}
+
+// 使用
+Text('Hello').textStyle()
+主题颜色使用资源引用：
+
+typescript
+Text('Hello')
+  .fontColor($r('app.color.primary'))
+6. 类型规范
+显式类型声明：
+
+typescript
+private userName: string = '';
+private userList: Array<User> = [];
+自定义类型：
+
+typescript
+interface User {
+  id: number;
+  name: string;
+}
+7. 注释规范
+组件注释：
+
+typescript
+/**
+ * 用户卡片组件
+ * @prop userName - 用户名称
+ * @prop avatar - 用户头像URL
+ */
+@Component
+struct UserCard {}
+方法注释：
+
+typescript
+/**
+ * 获取用户数据
+ * @param userId - 用户ID
+ * @returns Promise<User> - 用户数据
+ */
+private async fetchUser(userId: number): Promise<User> {}
+8. 最佳实践
+组件拆分：单个组件不超过 300 行
+
+状态管理：复杂状态使用 ViewModel
+
+typescript
+class HomeViewModel {
+  @State title: string = 'Home';
+  
+  updateTitle(newTitle: string): void {
+    this.title = newTitle;
+  }
+}
+性能优化：
+
+typescript
+// 使用 ForEach 渲染列表
+ForEach(this.userList, (user: User) => {
+  UserCard({ user: user })
+})
+9. 错误处理
+typescript
+try {
+  const data = await this.fetchData();
+} catch (error) {
+  console.error('获取数据失败:', error);
+  // 显示错误提示
+  AlertDialog.show({ message: '加载失败，请重试' });
+}
+10. 资源文件规范
+资源引用方式：
+
+typescript
+Image($r('app.media.logo'))
+
+Text($r('app.string.welcome_message'))

@@ -1,0 +1,56 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+---
+description: HarmonyOS NEXT 项目开发规范
+globs:
+  - "*.ets"
+
+---
+
+## 📌 编码规范
+
+- 使用 **ArkTS** 编写业务逻辑。
+- 遵循 **MVVM** 架构模式。
+- 页面布局使用 **Declarative UI**（声明式 UI）。
+- 所有组件命名采用 **PascalCase** 风格。
+- 尽最大可能不要有any类型。
+- 事件处理函数命名以 `on` 开头，例如 `onClick`。
+- ArkTS对类型要求非常严格,  使用ArkTs规范定义变量以及类型。
+
+- 参考链接：[ArkTS语言介绍](mdc:https:/developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/introduction-to-arkts-V5)
+            [ArkUI简介](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkui-overview-V5)
+
+
+## 🎨 样式规范
+
+- 使用避免全局样式污染。
+
+
+## 📁 项目结构约定
+
+- 页面文件放置于 `entry/src/main/ets/pages/` 目录下。
+- 组件文件放置于 `entry/src/main/ets/viewmodel/` 目录下，按功能分类。
+- 公共资源（如图片）放置于 `entry/src/main/resources/` 目录下的不同文件夹内。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

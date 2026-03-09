@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /Users/sunjia/Desktop/question-bank-hongmeng/question-bank-backend && mkdir -p src/test/resources)",
+      "Bash(chmod +x /Users/sunjia/Desktop/question-bank-hongmeng/question-bank-backend/run-tests.sh)",
+      "Bash(ls -lh *.md *.sh 2>/dev/null | grep -E \"\\(TEST|TESTING|run-tests\\)\")",
+      "Bash(cat << 'EOF' > TEST_FILES_LIST.txt\n========================================\n后端测试文件清单\n生成时间: 2026-02-22\n========================================\n\n一、测试代码文件 \\(8个\\)\n----------------------------------------\n\n1. Controller层测试 \\(3个\\)\n   - src/test/java/com/questionbank/controller/CollectionControllerTest.java\n   - src/test/java/com/questionbank/controller/QuestionSearchControllerTest.java\n   - src/test/java/com/questionbank/controller/PhotoSearchControllerTest.java\n\n2. Service层测试 \\(2个\\)\n   - src/test/java/com/questionbank/service/CollectionServiceTest.java\n   - src/test/java/com/questionbank/service/QuestionSearchServiceTest.java\n\n3. Util层测试 \\(2个\\)\n   - src/test/java/com/questionbank/util/JwtUtilTest.java\n   - src/test/java/com/questionbank/util/SimilarityUtilTest.java\n\n4. 集成测试 \\(1个\\)\n   - src/test/java/com/questionbank/integration/CollectionIntegrationTest.java\n\n二、配置文件 \\(1个\\)\n----------------------------------------\n   - src/test/resources/application-test.properties\n\n三、文档文件 \\(4个\\)\n----------------------------------------\n   - README_TESTS.md              # 测试使用说明（推荐首先阅读）\n   - TESTING_QUICKSTART.md        # 快速开始指南\n   - TESTING_GUIDE.md             # 完整测试指南\n   - TEST_SUMMARY.md              # 测试总结文档\n\n四、脚本文件 \\(1个\\)\n----------------------------------------\n   - run-tests.sh                 # 测试运行脚本（可执行）\n\n========================================\n快速开始\n========================================\n\n方法1: 使用测试脚本（推荐）\n   ./run-tests.sh\n\n方法2: 使用Maven命令\n   mvn test\n\n方法3: 查看文档\n   cat README_TESTS.md\n\n========================================\n测试统计\n========================================\n\n测试文件总数: 8个\n测试方法总数: 53个\n文档文件: 4个\n配置文件: 1个\n脚本文件: 1个\n\n覆盖模块:\n  ✓ 收藏管理 \\(Controller + Service + Integration\\)\n  ✓ 题目搜索 \\(Controller + Service\\)\n  ✓ 拍照搜题 \\(Controller\\)\n  ✓ JWT工具\n  ✓ 相似度计算\n\n========================================\nEOF\ncat TEST_FILES_LIST.txt)",
+      "Bash(find . -name \"*.sql\" -type f 2>/dev/null | head -10)",
+      "Bash(chmod +x docker-start.sh)",
+      "Bash(ls -la *.md 2>/dev/null | head -10)"
+    ]
+  }
+}
